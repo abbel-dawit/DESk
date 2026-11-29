@@ -2,7 +2,7 @@
 (() => {
 'use strict';
 /* ================= CORE ================= */
-const APP_VERSION = '2.5.0';
+const APP_VERSION = '2.5.1';
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -3473,9 +3473,8 @@ async function init() {
  if (S.profile) await restoreSync();
  const r = routeFromHash();
  if (r === 'share' || r === 'join' || r === 'about' || r === 'shared') handleRoute();
- else if (S.profile) setTimeout(takeShared, 800);
- else if (!S.profile) showLanding();
- else showApp();
+ else if (S.profile) { showApp(); setTimeout(takeShared, 800) }
+ else showLanding();
  if ('serviceWorker' in navigator && ONLINE_APP()) {
   navigator.serviceWorker.register('sw.js').then(reg => { reg.update().catch(() => { }); setInterval(() => reg.update().catch(() => { }), 30 * 60e3) }).catch(() => { });
   let reloaded = false; const hadController = !!navigator.serviceWorker.controller;
